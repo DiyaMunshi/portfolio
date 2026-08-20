@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%" style="background:#090d16;font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace">
+  <defs>
+    <linearGradient id="cal-grad-card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#131b2e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0.98"/>
+    </linearGradient>
+    <pattern id="cal-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(56, 189, 248, 0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect width="1200" height="675" fill="#070a12"/>
+  <rect width="1200" height="675" fill="url(#cal-grid)"/>
+
+  <!-- Header Strip -->
+  <rect x="30" y="24" width="1140" height="42" rx="6" fill="#0d1527" stroke="rgba(56, 189, 248, 0.2)" stroke-width="1"/>
+  <text x="50" y="50" fill="#38bdf8" font-size="12" font-weight="700" letter-spacing="3">DIGITAL FORENSIC EVIDENCE ARTIFACT // CASE #005: CALORIECOACH</text>
+  <text x="940" y="50" fill="#94a3b8" font-size="11" letter-spacing="2">CLASSIFICATION: ML / HEALTH DATA</text>
+  <circle cx="1145" cy="45" r="4" fill="#4ade80"/>
+
+  <!-- Left Panel: Calorie Calculation Engine & Algorithms -->
+  <rect x="30" y="80" width="380" height="565" rx="10" fill="url(#cal-grad-card)" stroke="rgba(56, 189, 248, 0.2)" stroke-width="1"/>
+  <text x="50" y="112" fill="#7dd3fc" font-size="11" font-weight="700" letter-spacing="2">CALORIC ENGINE &amp; METABOLIC LOGIC</text>
+  <line x1="50" y1="124" x2="390" y2="124" stroke="rgba(148,163,184,0.15)" stroke-width="1"/>
+
+  <!-- BMR/TDEE Equation Box -->
+  <rect x="50" y="145" width="340" height="150" rx="6" fill="#0a0f1d" stroke="rgba(56, 189, 248, 0.3)" stroke-width="1"/>
+  <text x="65" y="170" fill="#38bdf8" font-size="10" font-weight="700">MATHEMATICAL FORMULATION</text>
+  <text x="65" y="195" fill="#f8fafc" font-size="11">BMR = 10W + 6.25H - 5A + S (Mifflin-St Jeor)</text>
+  <text x="65" y="220" fill="#94a3b8" font-size="11">TDEE = BMR × Activity_Multiplier [1.2 .. 1.9]</text>
+  <text x="65" y="245" fill="#c084fc" font-size="11">Target_Cal = TDEE ± Goal_Offset (Deficit/Surplus)</text>
+  <text x="65" y="270" fill="#4ade80" font-size="10">PRECISION: Tailored Macro Ratios</text>
+
+  <!-- User Profile Vector -->
+  <rect x="50" y="315" width="340" height="150" rx="6" fill="#0a0f1d" stroke="rgba(192, 132, 252, 0.3)" stroke-width="1"/>
+  <text x="65" y="340" fill="#c084fc" font-size="10" font-weight="700">USER ATTRIBUTE VECTOR</text>
+  <text x="65" y="365" fill="#cbd5e1" font-size="11">• Age, Gender, Height, Weight metrics</text>
+  <text x="65" y="388" fill="#cbd5e1" font-size="11">• Target Weight &amp; Timeline Velocity</text>
+  <text x="65" y="411" fill="#cbd5e1" font-size="11">• Dietary Preferences &amp; Allergies</text>
+  <text x="65" y="434" fill="#cbd5e1" font-size="11">• Activity Intensity Tier</text>
+  <text x="65" y="454" fill="#38bdf8" font-size="10">STORAGE: SQLite Relational Profile</text>
+
+  <!-- Algorithm Performance -->
+  <rect x="50" y="485" width="340" height="135" rx="6" fill="#0a0f1d" stroke="rgba(148,163,184,0.15)" stroke-width="1"/>
+  <text x="65" y="510" fill="#94a3b8" font-size="10" letter-spacing="1">METABOLIC ACCURACY TELEMETRY</text>
+  <text x="65" y="535" fill="#cbd5e1" font-size="11">COMPUTATION TIME: &lt; 15ms</text>
+  <text x="65" y="558" fill="#cbd5e1" font-size="11">VARIANCE MARGIN: ± 2.5% Target Band</text>
+  <text x="65" y="581" fill="#cbd5e1" font-size="11">RECOMMENDATION ENTROPY: Balanced</text>
+  <text x="65" y="604" fill="#4ade80" font-size="10">VALIDATION: Health Heuristics Verified</text>
+
+  <!-- Center Panel: ML Meal Recommendation & Calorie Curves -->
+  <rect x="430" y="80" width="440" height="565" rx="10" fill="url(#cal-grad-card)" stroke="rgba(56, 189, 248, 0.2)" stroke-width="1"/>
+  <text x="450" y="112" fill="#7dd3fc" font-size="11" font-weight="700" letter-spacing="2">ML MEAL SUGGESTION &amp; NUTRIENT TRACKING</text>
+  <line x1="450" y1="124" x2="850" y2="124" stroke="rgba(148,163,184,0.15)" stroke-width="1"/>
+
+  <!-- Macronutrient Distribution Chart (Visual) -->
+  <rect x="450" y="145" width="400" height="155" rx="6" fill="#0a0f1d" stroke="rgba(56, 189, 248, 0.3)" stroke-width="1"/>
+  <text x="465" y="170" fill="#94a3b8" font-size="10" letter-spacing="1">MACRONUTRIENT RATIO SPLIT</text>
+  <!-- Visual Horizontal Bars -->
+  <text x="465" y="195" fill="#38bdf8" font-size="11">PROTEIN (30%)</text>
+  <rect x="580" y="185" width="250" height="12" rx="3" fill="#0e2338"/>
+  <rect x="580" y="185" width="75" height="12" rx="3" fill="#38bdf8"/>
+
+  <text x="465" y="225" fill="#c084fc" font-size="11">CARBS (45%)</text>
+  <rect x="580" y="215" width="250" height="12" rx="3" fill="#0e2338"/>
+  <rect x="580" y="215" width="112" height="12" rx="3" fill="#c084fc"/>
+
+  <text x="465" y="255" fill="#fbbf24" font-size="11">FATS (25%)</text>
+  <rect x="580" y="245" width="250" height="12" rx="3" fill="#0e2338"/>
+  <rect x="580" y="245" width="62" height="12" rx="3" fill="#fbbf24"/>
+
+  <text x="465" y="285" fill="#4ade80" font-size="10">TOTAL INTAKE TARGET: 2,150 KCAL / DAY</text>
+
+  <!-- ML Recommendation Pathways -->
+  <rect x="450" y="320" width="400" height="160" rx="6" fill="#0a0f1d" stroke="rgba(192, 132, 252, 0.3)" stroke-width="1"/>
+  <text x="465" y="345" fill="#c084fc" font-size="10" font-weight="700">PERSONALIZED MEAL INFERENCE</text>
+  <text x="465" y="370" fill="#cbd5e1" font-size="11">INPUT: Daily deficit needed (400 kcal) + Dietary tag</text>
+  <text x="465" y="395" fill="#cbd5e1" font-size="11">FILTER: Micronutrient thresholds &amp; allergen exclusion</text>
+  <text x="465" y="420" fill="#38bdf8" font-size="11">OUTPUT 1: High-Protein Oats &amp; Berries (420 kcal)</text>
+  <text x="465" y="445" fill="#38bdf8" font-size="11">OUTPUT 2: Quinoa Herb Bowl w/ Grilled Tofu (560 kcal)</text>
+  <text x="465" y="468" fill="#4ade80" font-size="10">OPTIMIZED FOR SATIETY &amp; MACRO BALANCE</text>
+
+  <!-- Flask Web Architecture -->
+  <rect x="450" y="500" width="400" height="120" rx="6" fill="#0a0f1d" stroke="rgba(148,163,184,0.15)" stroke-width="1"/>
+  <text x="465" y="525" fill="#7dd3fc" font-size="10" letter-spacing="1">FLASK BACKEND &amp; SQLITE INTEGRATION</text>
+  <text x="465" y="550" fill="#cbd5e1" font-size="11">ROUTES: /calculate, /log_food, /recommend_meals</text>
+  <text x="465" y="575" fill="#cbd5e1" font-size="11">STORAGE: Daily consumption log &amp; nutritional history</text>
+  <text x="465" y="600" fill="#4ade80" font-size="10">STACK: Python • Flask • SQLite • HTML/CSS/JS</text>
+
+  <!-- Right Panel: Case Metadata & Diya's Contribution -->
+  <rect x="890" y="80" width="280" height="565" rx="10" fill="url(#cal-grad-card)" stroke="rgba(56, 189, 248, 0.2)" stroke-width="1"/>
+  <text x="910" y="112" fill="#7dd3fc" font-size="11" font-weight="700" letter-spacing="2">INVESTIGATION FINDINGS</text>
+  <line x1="910" y1="124" x2="1150" y2="124" stroke="rgba(148,163,184,0.15)" stroke-width="1"/>
+
+  <rect x="910" y="145" width="240" height="180" rx="6" fill="#0a0f1d" stroke="rgba(148,163,184,0.15)" stroke-width="1"/>
+  <text x="925" y="170" fill="#94a3b8" font-size="10" letter-spacing="1">CONTRIBUTION SUMMARY</text>
+  <text x="925" y="195" fill="#cbd5e1" font-size="11">• Calorie calculation logic</text>
+  <text x="925" y="218" fill="#cbd5e1" font-size="11">• Flask backend routes</text>
+  <text x="925" y="241" fill="#cbd5e1" font-size="11">• SQLite food log storage</text>
+  <text x="925" y="264" fill="#cbd5e1" font-size="11">• Meal suggestion logic</text>
+  <text x="925" y="287" fill="#cbd5e1" font-size="11">• Frontend food tracking UI</text>
+  <text x="925" y="310" fill="#4ade80" font-size="10">ROLE: Full-Stack &amp; ML Logic</text>
+
+  <rect x="910" y="345" width="240" height="135" rx="6" fill="#0a0f1d" stroke="rgba(148,163,184,0.15)" stroke-width="1"/>
+  <text x="925" y="370" fill="#94a3b8" font-size="10" letter-spacing="1">TECHNICAL ARTIFACT</text>
+  <text x="925" y="398" fill="#cbd5e1" font-size="11">Repository: CalorieCoach</text>
+  <text x="925" y="423" fill="#cbd5e1" font-size="11">Category: ML / Full Stack</text>
+  <text x="925" y="448" fill="#cbd5e1" font-size="11">Status: Case Completed</text>
+  <text x="925" y="468" fill="#4ade80" font-size="10">VERDICT: Verified System</text>
+
+  <!-- Verified Stamp Box -->
+  <rect x="910" y="500" width="240" height="120" rx="6" fill="rgba(14, 165, 233, 0.08)" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="945" y="535" fill="#7dd3fc" font-size="12" font-weight="700" letter-spacing="2">VERIFIED DOSSIER</text>
+  <text x="945" y="560" fill="#94a3b8" font-size="10">PERSONALIZED TRACKER</text>
+  <text x="945" y="583" fill="#4ade80" font-size="11" font-weight="600">STATUS: COMPLETED</text>
+  <text x="945" y="603" fill="#94a3b8" font-size="9">AUTHOR: DIYA MUNSHI</text>
+</svg>

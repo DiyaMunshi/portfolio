@@ -1,0 +1,524 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #06080d;
+  --bg-alt: #0a0e17;
+  --panel: rgba(13, 19, 32, 0.85);
+  --panel-strong: rgba(10, 15, 26, 0.98);
+  --panel-soft: rgba(8, 12, 20, 0.9);
+  --muted: #8b9bb4;
+  --text: #f1f5f9;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-focus: rgba(56, 189, 248, 0.45);
+  --page-bg: #06080d;
+  --page-bg-2: #090e1a;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-strong: #0284c7;
+  --alert: #f87171;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --grid: rgba(56, 189, 248, 0.05);
+  --shadow: rgba(56, 189, 248, 0.2);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f7fa;
+  --bg-alt: #ebf0f7;
+  --panel: rgba(255, 255, 255, 0.94);
+  --panel-strong: rgba(255, 255, 255, 0.99);
+  --panel-soft: rgba(244, 247, 252, 0.96);
+  --muted: #475569;
+  --text: #0f172a;
+  --border: rgba(15, 23, 42, 0.14);
+  --border-focus: rgba(14, 165, 233, 0.5);
+  --page-bg: #f5f7fa;
+  --page-bg-2: #e5edf7;
+  --accent: #0284c7;
+  --accent-soft: rgba(14, 165, 233, 0.1);
+  --accent-strong: #0369a1;
+  --alert: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --grid: rgba(14, 165, 233, 0.06);
+  --shadow: rgba(14, 165, 233, 0.15);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 32%),
+    radial-gradient(circle at 100% 40%, rgba(168, 85, 247, 0.07), transparent 28%),
+    radial-gradient(circle at 0% 80%, rgba(56, 189, 248, 0.06), transparent 25%),
+    linear-gradient(180deg, var(--page-bg) 0%, var(--page-bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: -0.015em;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 50%, transparent 100%);
+  opacity: 0.85;
+  z-index: 1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a,
+button {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-shell {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  /* Monospace Telemetry Typography */
+  .font-mono-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+
+  /* Classification & Forensic Pills */
+  .case-label {
+    @apply inline-flex items-center gap-2 rounded-md border border-sky-400/30 bg-sky-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-sky-200;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.22em] text-slate-200;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .evidence-chip {
+    @apply inline-flex items-center rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-slate-300;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .report-meta-block {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] uppercase tracking-[0.22em] text-slate-300;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .report-meta-inline {
+    @apply flex items-center justify-between gap-4 rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-md border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-sky-200;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  /* Redacted text effect */
+  .redacted-text {
+    @apply inline-block rounded bg-slate-800/90 px-2 py-0.5 font-mono text-[11px] text-transparent select-none cursor-pointer;
+    background-image: repeating-linear-gradient(45deg, #1e293b, #1e293b 4px, #334155 4px, #334155 8px);
+    transition: all 0.3s ease;
+  }
+
+  .redacted-text:hover {
+    @apply text-sky-200 bg-none bg-sky-950/80;
+  }
+
+  /* Verified Stamp */
+  .verified-stamp {
+    @apply inline-flex items-center gap-1.5 rounded border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  /* Form inputs */
+  .field-shell {
+    @apply w-full rounded-xl border border-white/10 bg-[#0a0f1b] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30;
+  }
+
+  /* Forensic Dossier Document Panels */
+  .dossier-document {
+    position: relative;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: linear-gradient(180deg, rgba(13, 19, 32, 0.96) 0%, rgba(9, 13, 22, 0.94) 100%);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 20px 45px rgba(2,6,23,0.3);
+  }
+
+  .dossier-document::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.6), transparent);
+  }
+
+  /* Corner crosshairs for technical blueprints */
+  .has-crosshairs {
+    position: relative;
+  }
+  .has-crosshairs::after {
+    content: '+';
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-family: monospace;
+    font-size: 11px;
+    color: rgba(56, 189, 248, 0.4);
+    pointer-events: none;
+  }
+
+  /* Dossier Card variants */
+  .dossier-card {
+    position: relative;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: rgba(11, 16, 28, 0.88);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 16px 36px rgba(2,6,23,0.22);
+    backdrop-filter: blur(12px);
+  }
+
+  .dossier-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(56,189,248,0.03), transparent 45%, rgba(168,85,247,0.02));
+    pointer-events: none;
+  }
+
+  .dossier-card--compact {
+    padding: 1.5rem;
+  }
+
+  .dossier-card--certificate {
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+  }
+
+  .dossier-card--wide {
+    min-height: 100%;
+  }
+
+  /* Hero Console Frame */
+  .dossier-board {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 1.25rem;
+    background: linear-gradient(135deg, rgba(13, 20, 36, 0.98), rgba(7, 10, 18, 0.96));
+    box-shadow: 0 30px 65px rgba(2, 6, 23, 0.4), inset 0 0 30px rgba(56, 189, 248, 0.05);
+    padding: 1.25rem;
+  }
+
+  .dossier-board__header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  .dossier-board__image-wrap {
+    position: relative;
+    z-index: 1;
+    margin-top: 1rem;
+    border-radius: 0.85rem;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    background: #070a12;
+  }
+
+  .dossier-board__image-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    filter: brightness(1.02) contrast(1.05);
+  }
+
+  /* Scanline animation */
+  .scanline-beam {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.12) 50%, transparent 100%);
+    background-size: 100% 200%;
+    animation: scanline 7s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  /* Dossier Folder for Skills */
+  .dossier-folder {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    background: rgba(10, 15, 26, 0.88);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+
+  .dossier-folder::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 38%;
+    height: 3px;
+    background: #38bdf8;
+    border-radius: 0 0 3px 0;
+  }
+
+  .dossier-folder__label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.4rem;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(56, 189, 248, 0.1);
+    color: #7dd3fc;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  /* Case Sheet for Archive */
+  .case-sheet {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    background: linear-gradient(180deg, rgba(12, 18, 30, 0.96) 0%, rgba(9, 13, 22, 0.94) 100%);
+    border-radius: 1.25rem;
+    box-shadow: 0 18px 40px rgba(2,6,23,0.24);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .case-sheet:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 24px 50px rgba(2,6,23,0.36), 0 0 20px rgba(56, 189, 248, 0.1);
+  }
+
+  .case-sheet__meta {
+    position: relative;
+    z-index: 1;
+    padding: 1.25rem 1.25rem 0.85rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+
+  .case-sheet__preview {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    aspect-ratio: 16/9;
+    background: #070a12;
+  }
+
+  .case-sheet__preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .case-sheet:hover .case-sheet__preview img {
+    transform: scale(1.03);
+  }
+
+  .case-sheet__body {
+    position: relative;
+    z-index: 1;
+    padding: 1.25rem;
+  }
+
+  /* Findings Component */
+  .dossier-findings {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: rgba(11, 16, 28, 0.88);
+    border-radius: 1.25rem;
+  }
+
+  .dossier-findings__index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(56, 189, 248, 0.1);
+    color: #7dd3fc;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+  }
+
+  /* Project Detail Header */
+  .dossier-case-header {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 1.5rem;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(168, 85, 247, 0.06), rgba(10, 15, 26, 0.98));
+    padding: 2rem;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 28px 55px rgba(2,6,23,0.25);
+  }
+
+  /* Final Assessment Card */
+  .final-assessment {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(10, 15, 26, 0.96), rgba(168, 85, 247, 0.08));
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 25px 60px rgba(2,6,23,0.3);
+  }
+
+  /* Subject Analysis Grid Table */
+  .subject-analysis__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+
+  .evidence-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(148, 163, 184, 0.9);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .evidence-row strong {
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.95);
+    letter-spacing: 0.12em;
+    text-align: right;
+  }
+
+  .report-layout {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  @media (max-width: 1024px) {
+    .report-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Light Theme Adjustments */
+  :root[data-theme='light'] .dossier-card,
+  :root[data-theme='light'] .dossier-document,
+  :root[data-theme='light'] .dossier-folder,
+  :root[data-theme='light'] .case-sheet,
+  :root[data-theme='light'] .dossier-findings,
+  :root[data-theme='light'] .dossier-board,
+  :root[data-theme='light'] .dossier-case-header,
+  :root[data-theme='light'] .final-assessment {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #0f172a;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  }
+
+  :root[data-theme='light'] .case-sheet__body h3,
+  :root[data-theme='light'] .dossier-case-header h1,
+  :root[data-theme='light'] .final-assessment h2,
+  :root[data-theme='light'] .evidence-row strong {
+    color: #0f172a;
+  }
+
+  :root[data-theme='light'] .case-label,
+  :root[data-theme='light'] .status-pill,
+  :root[data-theme='light'] .evidence-chip,
+  :root[data-theme='light'] .report-meta-block {
+    background: rgba(15, 23, 42, 0.05);
+    border-color: rgba(15, 23, 42, 0.15);
+    color: #0f172a;
+  }
+
+  :root[data-theme='light'] .field-shell {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.2);
+    color: #0f172a;
+  }
+
+  :root[data-theme='light'] .redacted-text {
+    background: #cbd5e1;
+    color: transparent;
+  }
+  :root[data-theme='light'] .redacted-text:hover {
+    color: #0f172a;
+    background: #e2e8f0;
+  }
+}
